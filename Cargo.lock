@@ -431,9 +431,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
-version = "0.2.190"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "linux-raw-sys"
@@ -446,6 +446,15 @@ name = "lock_api"
 version = "0.4.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965"
+dependencies = [
+ "scopeguard",
+]
+
+[[package]]
+name = "lock_api"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "65d91b22da179613dcf4d6ec8349563f52a363f6849e03b00dd0a185ec4a59af"
 dependencies = [
  "scopeguard",
 ]
@@ -529,8 +538,18 @@ version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a"
 dependencies = [
- "lock_api",
- "parking_lot_core",
+ "lock_api 0.4.14",
+ "parking_lot_core 0.9.12",
+]
+
+[[package]]
+name = "parking_lot"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a9cf937ca4e1d0b7578784559063422fc39ae7c5a00f02471f2614d5486fd226"
+dependencies = [
+ "lock_api 0.5.0",
+ "parking_lot_core 0.10.0",
 ]
 
 [[package]]
@@ -541,7 +560,19 @@ checksum = "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1"
 dependencies = [
  "cfg-if",
  "libc",
- "redox_syscall",
+ "redox_syscall 0.5.18",
+ "smallvec",
+ "windows-link",
+]
+
+[[package]]
+name = "parking_lot_core"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cfff060068cc18aa7815010fcaf80c68c7fb9e85fc7f5c0f9bf142c21d19826"
+dependencies = [
+ "libc",
+ "redox_syscall 0.9.5",
  "smallvec",
  "windows-link",
 ]
@@ -593,6 +624,15 @@ name = "redox_syscall"
 version = "0.5.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d"
+dependencies = [
+ "bitflags",
+]
+
+[[package]]
+name = "redox_syscall"
+version = "0.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd"
 dependencies = [
  "bitflags",
 ]
@@ -799,7 +839,7 @@ dependencies = [
  "libc",
  "log",
  "once_cell",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rustc_version",
  "spdlog-macros",
  "value-bag",
@@ -1223,10 +1263,11 @@ dependencies = [
 
 [[package]]
 name = "youpipe"
-version = "0.6.0"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61a9855b00d7ff7c9c2caee3010df456fa8ff0eae38e9a7188c10527bf5fc261"
+checksum = "063b41d66623b2e6f3afbc7a6c94df50c150dd2c06b2c5194a3f7b5ec2ac6a90"
 dependencies = [
+ "futures-util",
  "loom",
  "youpipe-concurrent-queue",
  "youpipe-crossfire",
@@ -1236,9 +1277,9 @@ dependencies = [
 
 [[package]]
 name = "youpipe-concurrent-queue"
-version = "0.6.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe89e13e5d235d5575c03c9baaa72158309b546f2ab0e5b23a6fcb2cd7fe073f"
+checksum = "16b2ce7b295ec2809879cbec2e50a18b38892b016064232695034eacc68d0c73"
 dependencies = [
  "crossbeam-utils",
  "loom",
@@ -1246,22 +1287,22 @@ dependencies = [
 
 [[package]]
 name = "youpipe-crossfire"
-version = "0.6.0"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "730807e126fbc52fb756bf7cb8b7e90e6eac9bf0ce91e2ac446f6d816b1e56b9"
+checksum = "4ff75007091b03b5f5b8f11062e206e12894f258f07470a61485fe25bf87eab8"
 dependencies = [
  "crossbeam-utils",
  "futures-core",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pointers",
  "smallvec",
 ]
 
 [[package]]
 name = "youpipe-st3"
-version = "0.6.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f1853677c19e15d85c0632ea9a6eddfdc8e99dbc6d0033e73e3da602b43a439"
+checksum = "be1659a65ac7c3ceb319416e5064e249e02afe715f940a5c8f64b319f5fa07ad"
 dependencies = [
  "crossbeam-utils",
  "loom",
@@ -1269,13 +1310,13 @@ dependencies = [
 
 [[package]]
 name = "youpipe-sys"
-version = "0.6.0"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "42676fe52cda9ac6c601659c39f0d1c255b5869bfad09893a8069433b0ce0c6f"
+checksum = "01f0e4a183bca3f016a3ccc5b9d0e05a8bf83ec63095188cd6cef8dd02c02a92"
 dependencies = [
  "libc",
  "loom",
- "parking_lot",
+ "parking_lot 0.13.0",
 ]
 
 [[package]]
