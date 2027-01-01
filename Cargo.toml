@@ -24,7 +24,7 @@ indicatif = "0.18"
 log       = "0.4"
 spdlog-rs = { version = "0.5.3", features = ["flexible-string", "log"], optional = true }
 tempfile  = "3.24"
-walkdir   = "2.3"
+walkdir   = "3.1"
 youpipe   = { version = "0.6", default-features = false }
 
 [features]
