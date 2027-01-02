@@ -437,14 +437,12 @@ pub fn process_audio_files(
         .into_iter()
         // Traversal errors (unreadable directory, name too long, ...) skip
         // the entry instead of aborting the run.
-        .filter_map(|entry| {
-            match entry {
-                Ok(entry) => Some(entry),
-                Err(err) => {
-                    log::debug!("Skipping unreadable directory entry: {err}");
-                    None
-                },
-            }
+        .filter_map(|entry| match entry {
+            Ok(entry) => Some(entry),
+            Err(err) => {
+                log::debug!("Skipping unreadable directory entry: {err}");
+                None
+            },
         })
         // Only count files for the progress bar. The entry's cached file
         // type avoids one stat syscall per path.
